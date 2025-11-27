@@ -1,0 +1,891 @@
+/* --- CSS Variables --- */
+:root {
+    /* Primary Colors (Blue - Aksi, CTA, Highlight) */
+    --primary-blue: hsl(210, 85%, 55%); /* Bright Blue for CTA, links */
+    --primary-blue-dark: hsl(210, 85%, 40%); /* Darker Blue for hover states */
+
+    /* Neutral Colors (Text, Backgrounds) */
+    --text-dark: hsl(220, 10%, 20%);    /* Dark grey for headings */
+    --text-medium: hsl(220, 5%, 40%);   /* Medium grey for body text */
+    --text-light: hsl(220, 15%, 98%);   /* Very light grey for text on dark bg */
+
+    --bg-light: hsl(210, 20%, 99%);     /* Almost white for main background */
+    --bg-section: hsl(210, 15%, 96%);   /* Light grey for section backgrounds */
+    --bg-dark: hsl(220, 10%, 18%);      /* Dark grey for footer/contact section bg */
+    --bg-dark-card: hsl(220, 10%, 25%); /* Slightly darker for cards on dark bg */
+
+    /* Accent Colors (Success, Badge) */
+    --success-green: hsl(120, 55%, 45%); /* Green for success messages */
+    --success-green-dark: hsl(120, 55%, 35%); /* Darker green for hover */
+    --badge-orange: hsl(40, 95%, 60%);   /* Orange for 'NEW' badges */
+
+    /* Border & Shadow */
+    --border-light: hsl(210, 10%, 90%);
+    --shadow-light: rgba(0, 0, 0, 0.05);
+    --shadow-medium: rgba(0, 0, 0, 0.12);
+    --shadow-deep: rgba(0, 0, 0, 0.25);
+
+    /* Typography */
+    --font-family-primary: 'Poppins', sans-serif;
+    --font-size-base: 16px;
+}
+
+/* --- Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-primary);
+    line-height: 1.6;
+    color: var(--text-medium);
+    background-color: var(--bg-light);
+    font-size: var(--font-size-base);
+    -webkit-font-smoothing: antialiased; /* Better font rendering */
+    -moz-osx-font-smoothing: grayscale; /* Better font rendering */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-blue);
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+a:hover {
+    color: var(--primary-blue-dark);
+    transform: translateY(-2px);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin-bottom: 0.5em;
+}
+
+h2 {
+    font-size: 2.8em;
+    text-align: center;
+    margin-bottom: 25px; /* Disesuaikan untuk jarak yang lebih rapat */
+    position: relative;
+    padding-bottom: 10px;
+    font-weight: 700;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: var(--primary-blue);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 50px;
+    background-color: var(--primary-blue);
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 1.05em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    background-color: var(--primary-blue-dark);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px var(--shadow-medium);
+}
+
+/* --- Header --- */
+header {
+    background-color: var(--bg-light);
+    box-shadow: 0 4px 15px var(--shadow-light);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-size: 2em;
+    font-weight: 800;
+    color: var(--primary-blue);
+    letter-spacing: -1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links li a {
+    color: var(--text-medium);
+    font-weight: 500;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    color: var(--primary-blue-dark);
+    transform: translateY(-2px);
+}
+
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--primary-blue);
+    transition: width 0.3s ease;
+    border-radius: 1.5px;
+}
+
+.nav-links li a:hover::after,
+.nav-links li a.active::after {
+    width: 100%;
+}
+
+.cart-icon {
+    position: relative;
+    padding: 5px;
+}
+.cart-icon i {
+    font-size: 1.5em;
+    color: var(--text-medium);
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+.cart-icon:hover i {
+    color: var(--primary-blue-dark);
+    transform: scale(1.1);
+}
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--badge-orange);
+    color: var(--text-light);
+    font-size: 0.7em;
+    font-weight: 700;
+    border-radius: 50%;
+    padding: 3px 7px;
+    line-height: 1;
+}
+
+/* --- Hero Section --- */
+.hero {
+    background-color: var(--bg-section);
+    color: var(--text-dark);
+    text-align: center; /* PASTIKAN INI ADA */
+    padding: 120px 20px;
+    min-height: 70vh;
+    display: flex; /* Mungkin ini yang jadi masalah */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top left, var(--bg-light) 0%, transparent 50%),
+                radial-gradient(circle at bottom right, var(--bg-section) 0%, transparent 50%);
+    opacity: 0.3;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: slideInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes slideInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero h1 {
+    font-size: 4em;
+    margin-bottom: 25px;
+    color: var(--text-dark);
+    font-weight: 800;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+}
+
+.hero p {
+    font-size: 1.3em;
+    margin-bottom: 50px;
+    color: var(--text-medium);
+    max-width: 700px; /* Batasi lebar agar teks tidak terlalu lebar */
+    margin-left: auto; /* Tambahkan ini */
+    margin-right: auto; /* Tambahkan ini */
+    text-align: center; /* Tambahkan ini untuk memusatkan teks di dalamnya */
+    display: block; /* Pastikan ini adalah elemen blok agar margin auto berfungsi */
+}
+
+.hero .btn {
+    padding: 18px 45px;
+    font-size: 1.2em;
+    box-shadow: 0 10px 30px var(--shadow-deep);
+}
+
+.hero .btn:hover {
+    box-shadow: 0 15px 40px var(--shadow-deep);
+}
+
+/* --- Product Sections (Koleksi Sepatu Kami, Kedatangan Baru) --- */
+.products, .new-arrivals {
+    padding: 100px 0;
+    background-color: var(--bg-light);
+    text-align: center;
+}
+
+.products:nth-of-type(even), .new-arrivals:nth-of-type(even) {
+    background-color: var(--bg-section);
+}
+
+/* Deskripsi umum untuk semua section */
+.section-desc {
+    font-size: 1.15em;
+    color: var(--text-medium);
+    margin-bottom: 20px; /* Disesuaikan untuk jarak yang lebih rapat */
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.product-card {
+    background-color: var(--bg-light);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--shadow-light);
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border: 1px solid var(--border-light);
+}
+
+.product-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 50px var(--shadow-medium);
+    border-color: var(--primary-blue);
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border-light);
+    background-color: #fcfcfc;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.product-info {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-info h4 {
+    font-size: 1.4em;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.product-info .description {
+    font-size: 0.95em;
+    color: var(--text-medium);
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.product-info .price {
+    font-size: 1.6em;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-top: 10px;
+    margin-bottom: 25px;
+    display: block;
+}
+
+.product-card .add-to-cart-btn { /* Mengubah .btn menjadi .add-to-cart-btn untuk spesifikasi */
+    width: 100%;
+    background-color: var(--success-green);
+    border-radius: 8px;
+    padding: 12px 20px;
+}
+
+.product-card .add-to-cart-btn:hover {
+    background-color: var(--success-green-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Tombol "Lihat Semua Produk" */
+.view-all-products-btn {
+    margin-top: 80px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 16px 45px;
+    font-size: 1.15em;
+    border-radius: 50px;
+    max-width: 300px;
+}
+
+/* Badge untuk produk baru */
+.badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: var(--badge-orange);
+    color: var(--text-light);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 700;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+/* --- ABOUT US SECTION --- */
+.about-us {
+    padding: 100px 0;
+    background-color: var(--bg-section);
+    text-align: center; /* Untuk memusatkan judul */
+}
+
+.about-us h2 {
+    margin-bottom: 25px; /* Disesuaikan agar lebih rapat */
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    flex-wrap: wrap; /* Penting agar item bisa pecah baris di layar kecil */
+    justify-content: center; /* Pusatkan item secara horizontal jika pecah baris */
+    text-align: left; /* Mengembalikan teks ke kiri di dalam kontainer ini */
+}
+
+.about-content img {
+    max-width: 45%; /* Disesuaikan untuk tampilan berdampingan */
+    flex-basis: 45%; /* Menentukan lebar dasar elemen flex */
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px var(--shadow-medium);
+    flex-shrink: 0;
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-text {
+    flex: 1;
+    color: var(--text-medium);
+    line-height: 1.8;
+    font-size: 1.1em;
+    text-align: left;
+}
+
+.about-text p {
+    margin-bottom: 20px;
+}
+
+/* --- Contact Section --- */
+.contact { /* Mengganti contact-section menjadi contact sesuai HTML asli */
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    padding: 100px 0;
+    text-align: center;
+}
+
+.contact h2,
+.contact h4 {
+    color: var(--text-light);
+}
+
+.contact h2 {
+    margin-bottom: 25px; /* Disesuaikan */
+}
+
+.contact > p { /* Targetkan paragraf langsung di dalam .contact */
+    font-size: 1.15em;
+    margin-bottom: 40px; /* Disesuaikan */
+    color: var(--text-light);
+}
+
+.contact-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    margin-bottom: 60px;
+}
+
+.contact-item { /* Mengganti info-card menjadi contact-item sesuai HTML asli */
+    background-color: var(--bg-dark-card);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+.contact-item i {
+    font-size: 2.5em;
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+}
+
+.contact-item h4 {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+    color: var(--text-light);
+}
+
+.contact-item p {
+    font-size: 1em;
+    color: var(--text-light);
+}
+
+.contact .operational-hours { /* Menggunakan .contact .operational-hours */
+    margin-top: 50px; /* Disesuaikan */
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Disesuaikan */
+    padding-top: 30px; /* Disesuaikan */
+    color: var(--text-light);
+}
+
+.contact .operational-hours h4 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+.contact .operational-hours p {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+
+/* Contact Form */
+.contact-form {
+    background-color: var(--bg-dark-card);
+    max-width: 600px;
+    margin: 50px auto 0;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+
+.contact-form h4 {
+    font-size: 1.8em;
+    margin-bottom: 30px;
+    color: var(--text-light);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.contact-form input[type="text"]::placeholder,
+.contact-form input[type="email"]::placeholder,
+.contact-form textarea::placeholder {
+    color: var(--text-medium);
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2); /* Menggunakan nilai RGB untuk shadow biru */
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form .btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    text-align: center;
+    padding: 40px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+footer p {
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    color: var(--text-light);
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a {
+    color: var(--text-light);
+    font-size: 1.5em;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--primary-blue);
+}
+
+/* --- MODAL STYLES --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--bg-light);
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    position: relative;
+    max-width: 800px;
+    width: 100%;
+    padding: 40px;
+    box-sizing: border-box;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close-button {
+    color: var(--text-medium);
+    font-size: 2.5em;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--primary-blue-dark);
+}
+
+.modal-body {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.modal-body img {
+    max-width: 40%;
+    height: auto;
+    border-radius: 10px;
+    object-fit: contain;
+    background-color: #fcfcfc;
+    flex-shrink: 0;
+}
+
+.modal-details {
+    flex: 1;
+    text-align: left;
+}
+
+.modal-details h3 {
+    font-size: 2.2em;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+}
+
+.modal-details p {
+    font-size: 1em;
+    color: var(--text-medium);
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.modal-details .price {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-blue);
+    display: block;
+    margin-bottom: 30px;
+}
+
+.modal-add-to-cart {
+    width: auto;
+    padding: 12px 30px;
+    font-size: 1em;
+    background-color: var(--success-green);
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3); /* Menggunakan nilai RGB untuk shadow hijau */
+    margin-right: 15px;
+}
+.modal-add-to-cart:hover {
+    background-color: var(--success-green-dark); /* Menggunakan dark green dari variabel */
+}
+
+.btn-outline-secondary {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-medium);
+    font-weight: 600;
+    font-size: 1em;
+    border: 2px solid var(--border-light);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn-outline-secondary:hover {
+    background-color: var(--bg-section);
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+    transform: translateY(-2px);
+}
+
+/* --- Responsivitas Umum --- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+    .logo {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 25px;
+    }
+    .hero h1 {
+        font-size: 2.8em;
+    }
+    .hero p {
+        font-size: 1em;
+    }
+    h2 {
+        font-size: 2em;
+        margin-bottom: 30px;
+    }
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-content img {
+        max-width: 80%;
+        margin-bottom: 30px;
+        flex-basis: auto; /* Reset flex-basis */
+    }
+    .about-text {
+        font-size: 1em;
+    }
+    .contact-info-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-form {
+        padding: 30px;
+        margin-top: 30px;
+    }
+    .contact-form h4 {
+        font-size: 1.5em;
+    }
+    /* Modal Responsiveness */
+    .modal-content {
+        max-width: 90%;
+        padding: 30px;
+    }
+    .modal-body {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+    .modal-body img {
+        max-width: 70%;
+        margin-bottom: 20px;
+    }
+    .modal-details {
+        text-align: center;
+    }
+    .modal-details h3 {
+        font-size: 1.8em;
+    }
+    .modal-details p {
+        font-size: 0.9em;
+    }
+    .modal-details .price {
+        font-size: 1.5em;
+    }
+    .modal-add-to-cart, .modal-close-btn {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    .logo a {
+        font-size: 1.5em;
+    }
+    .nav-links {
+        display: none; /* Pertimbangkan hamburger menu atau sembunyikan sepenuhnya */
+    }
+    .hero h1 {
+        font-size: 2em;
+    }
+    .hero p {
+        font-size: 0.9em;
+    }
+    .hero .btn {
+        padding: 12px 30px;
+        font-size: 1em;
+    }
+    h2 {
+        font-size: 1.8em;
+    }
+    .product-info h4 {
+        font-size: 1.2em;
+    }
+    .product-info .price {
+        font-size: 1.3em;
+    }
+    .contact-item h4 {
+        font-size: 1.2em;
+    }
+    .contact-form {
+        padding: 20px;
+    }
+    .contact-form h4 {
+        font-size: 1.3em;
+    }
+    /* Modal Responsiveness */
+    .modal-content {
+        padding: 20px;
+    }
+    .close-button {
+        font-size: 2em;
+        top: 10px;
+        right: 15px;
+    }
+    .modal-body img {
+        max-width: 90%;
+    }
+    .modal-details h3 {
+        font-size: 1.5em;
+    }
+    .modal-add-to-cart, .modal-close-btn {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+}
